@@ -1,4 +1,5 @@
-= Javascript API (THIS IS STILL A DRAFT!)
+# Javascript API (THIS IS STILL A DRAFT!)
+
 `close(doc)`
 Closes the currently opened document
 
