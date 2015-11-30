@@ -31,6 +31,7 @@ Configure the CMEditor using the attributes of the `<cmeditor:tabs`-tag. None of
     * `idField`: String, the variable name of the mapped document to use as id; `default`: id
     * `mode`: the content's mode's variable name; `default`: mode
     * `name`: the filename's variable name; `default`: name
+  * `name`: the name of the CMEditor instance, useful for calling the javascript API; `default`: random 125-character-string
   * `options`: a collection defining additional options:
     * `binding`: String, overrides the `binding`-attribute
     * `defaultContent`: String, the default content of a new file; `default`: '' (empty string)
