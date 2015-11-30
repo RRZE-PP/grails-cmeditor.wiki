@@ -1,50 +1,66 @@
 # Javascript API (THIS IS STILL A DRAFT!)
+## Method Summary
+#### `close(doc)`
 
-`close(doc)`
 Closes the currently opened document
 
 Parameters: 
 * `doc` *`CMEditor.Doc` _(optional)_*: if supplied this document will be closed else the current document
 
-`deleteDoc()`
+***
+### `deleteDoc()`
+
 Deletes the currently opened document asks for confirmation first
 
+***
+### `diff(additionalButtons, defaultButton)`
 
-`diff(additionalButtons, defaultButton)`
 Shows a diff of the current document.
 
 Parameters: 
 * `additionalButtons` *Object*: The keys are the button labels and the values are the callbacks for when the associated button is clicked.
-* `defaultButton` *function _(optional)_*: if supplied, this function will be called when
-                                               the user hits enter while the dialog has focus
+* `defaultButton` *function _(optional)_*: if supplied, this function will be called when the user hits enter while the dialog has focus
 
+***
+###`displayMessage(message)`
 
-`displayMessage(message)`
 Displays a message for 3 seconds
 
 Parameters:
 * `message` *String*: The message to be displayed
 
-`exportDoc()`
+***
+###`exportDoc()`
+
 Exports the current document as a download
 
-`focus()`
+***
+###`focus()`
+
 Sets focus to the text editor
 
-`getCurDoc()`
+***
+###`getCurDoc()`
+
 Returns the currently opened `CMEditor.Doc`
 
-`getCurrentCMEditorMode()`
+***
+###`getCurrentCMEditorMode()`
+
 Returns the mode in which the current document is opened
 
-`getUnambiguousName(name, folder)`
+***
+###`getUnambiguousName(name, folder)`
+
 Appends a number to a filename so that it is unambigous
 
 Parameters: 
 * name *String*: The name of the document
 * folder *String _(optional)_*: if supplied, will only search for collisions within this directory; `null` matches all folders
 
-getCodeMirror()
+***
+###`getCodeMirror()`
+
 Returns the underlying codeMirror instance
 
 `importDoc(fileName, fileContent, fileMode)`
