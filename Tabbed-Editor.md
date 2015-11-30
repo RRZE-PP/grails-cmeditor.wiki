@@ -11,6 +11,9 @@
   </cmeditor:tabs>
 ```
 
+The resulting CMEditor would be similar to this:
+![Recorded demo](https://raw.githubusercontent.com/RRZE-PP/grails-cmeditor-demo/master/example.gif)
+
 ## Available attributes
 Configure the CMEditor using the attributes of the `<cmeditor:tabs`-tag. None of them is mandatory, all have sensible default values. These attributes can be set:
 
@@ -24,6 +27,7 @@ Configure the CMEditor using the attributes of the `<cmeditor:tabs`-tag. None of
   * `binding`: the initial key-binding of the editor (e.g. vim)
   * `mapping`: a collection defining the mapping for your document model (respectively the generated json):
     * `content`: the file content's variable name; `default`: content
+    * `folder`: the file's folder; `default`: folder
     * `idField`: String, the variable name of the mapped document to use as id; `default`: id
     * `mode`: the content's mode's variable name; `default`: mode
     * `name`: the filename's variable name; `default`: name
@@ -42,3 +46,83 @@ Configure the CMEditor using the attributes of the `<cmeditor:tabs`-tag. None of
     * `theme`: String, overrides the `theme`-attribute
     * `useSession`: Boolean, whether to save editor state in the user's browser; `default`: true
   * `theme`:   the initial theme to use
+
+##Communication with the Server
+There are four methods resp. URLs which the CMEditor uses to talk to the server, which can be set via the `ajax`-attribute. All responses must be JSON. In case of any errors the server should respond by a JSON-object like this
+```javascript
+{status: 'error', msg: "<An error message to display to the user>"}
+```
+
+For a reference implementation see [our demo application](https://github.com/RRZE-PP/grails-cmeditor-demo).
+
+### Loading a file
+This is a GET-Request. Default URL: `/ajaxList`. Parameters passed to the Server: `?id=<The id of the file to load>`
+
+Response if no errors occured:
+```javascript
+{
+ status: 'success',
+ result: {
+    id: <fileID (can be any datatype, integer recommended)>,
+    name: '<fileName>',
+    content: '<fileContent>',
+    folder: <'folderName using forward-Slash' or null>,
+    mode: '<the codemirror mode to set after loading>',
+    //any other data which should be displayed in the editor using input fields matching ".cmeditor-field".
+    //use the name-attribute as key and the desired value as value
+  }
+}
+```
+Please note that you can use different keys than `id`, `name`, `folder`, `content` and `mode` by setting the `mapping`-attribute.
+
+### Saving a file
+This is a POST-Request. Default URL: `/ajaxUpdate`. Parameters passed to the Server are json encoded:
+```javascript
+{
+    id: <fileID (can be any datatype, integer recommended)>,
+    name: '<fileName>',
+    content: '<fileContent>',
+    folder: '<folderName using forward-Slash or empty string>',
+    mode: '<the current codemirror mode as MIME-Type>',
+    //any other data which is displayed in the editor using input fields matching ".cmeditor-field".
+    //use the name-attribute as key and the desired value as value
+  }
+```
+Please note that you can use different keys than `id`, `name`, `folder`, `content` and `mode` by setting the `mapping`-attribute.
+
+
+Response if no errors occured:
+```javascript
+{
+ status: 'success', 
+ msg: 'a message to display to the user',
+ newId: <The id of the document (can be omitted if unchanged)>
+}
+```
+
+### Deleting a file
+This is a GET-Request. Parameters passed to the Server: `?id=<The id of the file to delete>`
+
+Response if no errors occured:
+```javascript
+{
+ status: 'success', 
+ msg: 'a message to display to the user'
+}
+```
+
+### Listing all files
+This is a GET-Request. There are no Parameters.
+
+Response if no errors occured:
+```javascript
+{
+ status: 'success', 
+ result: [//list of all files:
+             { id: <fileID (can be any datatype, integer recommended)>,
+               name: <fileName>,
+               folder: <folderName using forward-Slash or empty string>}, ...
+          ]
+}
+```
+Please note that you can use different keys than `id`, `name` and `folder` by setting the `mapping`-attribute.
