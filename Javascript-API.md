@@ -2,7 +2,7 @@
 
 ## CMEditorMenu static method summary
 
-### `getInstance`
+### `getInstance(identifier)`
 
  Returns an instance of this class
 
@@ -11,7 +11,7 @@
 
 
 ***
-### `CMEditorMenu.getInstances`
+### `CMEditorMenu.getInstances()`
 
 Returns all instances of this class
 
@@ -52,7 +52,7 @@ Update the menu entries which depend on the corresponding CMEditor instance (e.g
 
 ## CMEditor static method summary
 
-### `getInstance`
+### `getInstance(identifier)`
 
  Returns an instance of this class
 
@@ -61,7 +61,7 @@ Update the menu entries which depend on the corresponding CMEditor instance (e.g
 
 
 ***
-### `CMEditorMenu.getInstances`
+### `CMEditorMenu.getInstances()`
 
 Returns all instances of this class
 
