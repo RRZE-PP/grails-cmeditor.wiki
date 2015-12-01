@@ -63,7 +63,8 @@ Parameters:
 
 Returns the underlying codeMirror instance
 
-`importDoc(fileName, fileContent, fileMode)`
+***
+###`importDoc(fileName, fileContent, fileMode)`
 Imports a file into the editor
 
 Parameters: 
@@ -71,20 +72,24 @@ Parameters:
 * `fileContent` *String*: the content of the file to import
 * `fileMode` *String _(optional)_*: if set the file will have this mode, else the `options.default` mode
 
-`isReadOnly()`
+***
+###`isReadOnly()`
 Returns whether the whole editor is read only
 
-`moveDoc(newFolder)`
+***
+###`moveDoc(newFolder)`
 Moves the current file to another folder
 
-`newDoc(fileName, folder)`
+***
+###`newDoc(fileName, folder)`
 Creates a new document with a name supplied by the user
 
 Parameters: 
 * `fileName` *String*: the new filename
 * `folder` *String*: the folder (or null)
 
-
+***
+###`on(eventName, hook)`
 
 Can be used to register callbacks for events.
 
@@ -131,8 +136,8 @@ Available Events in CMEditor:
     postLeaveFullscreen: Fired after the layout was reset for non-fullscreen mode.
 
 
-
-on(eventName, hook)
+***
+###`open(fileId, readWrite)`
 
 Opens a file if it is not opened yet
 
@@ -140,42 +145,50 @@ Parameters: fileId Integer: The id of the file
             readWrite Boolean: If true document will always be writable, else it will be readOnly
                                if options.readOnly or options.defaultReadOnly is set to true
 
-open(fileId, readWrite)
+***
+###`rename(newName)`
 
 Renames the currently opened document. Shows an error message if the document is read only
 
 Parameters: newName String: the new name of the document
 
-rename(newName)
+
+***
+###`save()`
 
 Saves the currently opened document. If it is opened read-only only displays a dialog.
 
-save()
 
-Renames then saves the current document
+***
+###`saveas()`
 
-saveas()
+Prompts the user for a filename, renames the current document and then saves it
+
+***
+###`setDoDiffBeforeSaving(value)`
 
 Sets whether this CMEditor should show a diff before it saves
 
-setDoDiffBeforeSaving(value)
+***
+###`setMode(mode)`
 
 Sets the mode (CM lingo for filetype) of the current document; triggers loading the mode
 first if necessary
 
 Parameters: mode (String): The name of the mode to set
 
-setMode(mode)
+***
+###`toggleFullscreen()`
 
 Enters or leaves fullscreen mode
 
-toggleFullscreen()
+***
+###`update()`
 
 Updates mode and read-onlyness of the current document to the corresponding properties
 of the underlying codeMirror
 
-update()
+***
+###`writeCurrentDocToForm()`
 
 Serializes the currently opened document to the editor's form
-
-writeCurrentDocToForm()
