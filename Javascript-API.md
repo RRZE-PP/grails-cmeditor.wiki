@@ -234,16 +234,17 @@ Available Events in CMEditor:
 
 Opens a file if it is not opened yet
 
-Parameters: fileId Integer: The id of the file
-            readWrite Boolean: If true document will always be writable, else it will be readOnly
-                               if options.readOnly or options.defaultReadOnly is set to true
+Parameters:
+* fileId Integer: The id of the file
+* readWrite Boolean: If true document will always be writable, else it will be readOnly if options.readOnly or options.defaultReadOnly is set to true
 
 ***
 ###`rename(newName)`
 
 Renames the currently opened document. Shows an error message if the document is read only
 
-Parameters: newName String: the new name of the document
+Parameters:
+* newName String: the new name of the document
 
 
 ***
@@ -268,7 +269,8 @@ Sets whether this CMEditor should show a diff before it saves
 Sets the mode (CM lingo for filetype) of the current document; triggers loading the mode
 first if necessary
 
-Parameters: mode (String): The name of the mode to set
+Parameters:
+* mode (String): The name of the mode to set
 
 ***
 ###`toggleFullscreen()`
