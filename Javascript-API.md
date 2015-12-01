@@ -1,6 +1,99 @@
-# Javascript API (THIS IS STILL A DRAFT!)
-## Method Summary
-#### `close(doc)`
+# Javascript API
+
+## CMEditorMenu static method summary
+
+### `getInstance`
+
+ Returns an instance of this class
+
+ Parameters: 
+* identifier *(String|Number)*: the instance name or number
+
+
+***
+### `CMEditorMenu.getInstances`
+
+Returns all instances of this class
+
+***
+***
+
+## CMEditorMenu Method Summary
+Call these methods on a menu, which you can get by calling `CMEditor.getInstance('instancename').menu` or by `CMEditorMenu.getInstance('instancename')`.
+
+### ` addRootMenuEntry(menuName)`
+
+Appends an entry to the menu bar
+
+Parameters: 
+* menuName *String*: the new menu's name
+
+Returns: A handle which can be used to add new submenu entries with `addSubMenuEntry`
+
+***
+### `addSubMenuEntry(superMenu, entryName, callbackFunction)`
+
+ Appends a submenu entry to the menu bar
+
+Parameters: 
+* superMenu Object: a handle returned by this method or `addRootMenuEntry`
+* menuName String: the new menu entry's name
+* callbackFunction function (optional): if supplied, this function will be called when the entry is clicked
+
+Returns: A handle which can be used to add new sub-submenu entries with this method
+
+***
+### `update()`
+
+Update the menu entries which depend on the corresponding CMEditor instance (e.g. mode)
+
+***
+***
+
+## CMEditor static method summary
+
+### `getInstance`
+
+ Returns an instance of this class
+
+ Parameters: 
+* identifier *(String|Number)*: the instance name or number
+
+
+***
+### `CMEditorMenu.getInstances`
+
+Returns all instances of this class
+
+***
+### `CMEditor.on(eventName, hook, nameFilter)`
+
+Can be used to register callbacks for events statically (i.e. for all instances)
+
+Events in CMEditor which can be set only statically:
+
+    preMenuInit: Fired before the menu of this CMEditor is initiated, i.e. before its constructor is called
+                 Your callback will be called in the context of the menu's root element
+    postMenuInit: Fired after the menu of this CMEditor is initiated, i.e. after its constructor has been called
+                 Your callback will be called in the context of the menu's root element and passed the menu object as first
+                 argument
+    preInitialization: Fired inside the constructor of the CMEditor, after a minimal state of the object was created
+                 Your callback will be called in the context of the CMEditor to be created and it will be passed the same arguments
+                 as the constructor (the rootElement, the options and the instance name)
+    postInitialization: Fired inside the constructor of the CMEditor, after any other instruction was executed (right before return)
+                 Your callback will be called in the context of the CMEditor to be created and it will be passed the same arguments
+                 as the constructor (the rootElement, the options and the instance name)
+
+Parameters:
+* eventName *String*: the event's name as mentioned above
+* hook *Function*: the function to call
+* nameFilter *String (optional)*: execute only for instances whose name matches this String
+
+***
+***
+
+## CMEditor method summary
+### `close(doc)` 
 
 Closes the currently opened document
 
