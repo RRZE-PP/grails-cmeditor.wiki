@@ -4,7 +4,7 @@
 
 ### `CMEditorMenu.getInstance(identifier)`
 
- Returns an instance of this class
+ Returns an instance of this class. This is not a factory method, but the instance has to be initialised beforehand, usually by using a `<cmeditor:`-Tag in a grails template.
 
  Parameters: 
 * identifier *(String|Number)*: the instance name or number
@@ -54,7 +54,7 @@ Update the menu entries which depend on the corresponding CMEditor instance (e.g
 
 ### `CMEditor.getInstance(identifier)`
 
- Returns an instance of this class
+ Returns an instance of this class. This is not a factory method, but the instance has to be initialised beforehand, usually by using a `<cmeditor:`-Tag in a grails template.
 
  Parameters: 
 * identifier *(String|Number)*: the instance name or number
@@ -93,6 +93,8 @@ Parameters:
 ***
 
 ## CMEditor method summary
+Call these methods on a CMEditor isntance, which you can get by calling `CMEditor.getInstance('instancename')` 
+
 ### `close(doc)` 
 
 Closes the currently opened document
